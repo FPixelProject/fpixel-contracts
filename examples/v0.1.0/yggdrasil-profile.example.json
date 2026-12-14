@@ -1,0 +1,12 @@
+{
+  "id": "0194123456787abc8def0123456789ab",
+  "name": "JayV",
+  "properties": [
+    {
+      "name": "textures",
+      "value": "eyJ0aW1lc3RhbXAiOjE3NjU3MjgwMDAwMDAsInByb2ZpbGVJZCI6IjAxOTQxMjM0NTY3ODdhYmM4ZGVmMDEyMzQ1Njc4OWFiIiwicHJvZmlsZU5hbWUiOiJKYXlWIiwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwczovL3RleHR1cmVzLmZwaXhlbC5uZXQvc2tpbnMvMDE5NDEyMzQ1Njc4N2FiYzhkZWYwMTIzNDU2Nzg5YWIucG5nIiwibWV0YWRhdGEiOnsibW9kZWwiOiJkZWZhdWx0In19fX0=",
+      "signature": "fpixel_ed25519_signature_placeholder"
+    }
+  ],
+  "profileActions": []
+}

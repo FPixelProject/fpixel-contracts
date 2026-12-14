@@ -1,0 +1,50 @@
+{
+  "fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+  "schema_version": "0.1.0",
+  "updated_at": "2026-12-14T15:40:00Z",
+  "account_wide": {
+    "keybinds": {
+      "move.forward": "KeyW",
+      "move.backward": "KeyS",
+      "move.left": "KeyA",
+      "move.right": "KeyD",
+      "action.jump": "Space",
+      "action.sprint": "ShiftLeft",
+      "ui.inventory": "KeyE"
+    },
+    "mouse": {
+      "sensitivity": 1.0,
+      "invert_y": false,
+      "raw_input": true,
+      "dpi_scale": 1.0
+    },
+    "controller": {
+      "enabled": true,
+      "sensitivity": 1.25,
+      "deadzone": 0.12,
+      "invert_y": false,
+      "mappings": {
+        "action.jump": "ButtonSouth",
+        "action.sprint": "LeftStickPress",
+        "ui.inventory": "ButtonNorth"
+      }
+    }
+  },
+  "device_specific": {
+    "device_id": "macbook-air-m4-01",
+    "device_name": "Jay M4 MacBook Air",
+    "os": "macos",
+    "resolution": {
+      "width": 2560,
+      "height": 1664,
+      "refresh_rate": 60,
+      "display_mode": "borderless"
+    },
+    "gpu": {
+      "preferred_adapter": "Apple M4",
+      "renderer": "metal",
+      "vsync": true
+    },
+    "fps_limit": 60
+  }
+}

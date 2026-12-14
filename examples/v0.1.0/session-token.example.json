@@ -1,0 +1,17 @@
+{
+  "token_id": "01941234-aaaa-7abc-8def-0123456789ef",
+  "fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+  "token_type": "Bearer",
+  "access_token": "fp3_live_example_access_token_placeholder_0123456789abcdef",
+  "scopes": [
+    "account:read",
+    "preferences:write",
+    "yggdrasil:session"
+  ],
+  "device_id": "macbook-air-m4-01",
+  "os": "macos",
+  "issued_at": "2026-12-14T15:45:00Z",
+  "expires_at": "2026-12-15T15:45:00Z",
+  "refresh_token_id": "01941234-bbbb-7abc-8def-0123456789ef",
+  "revoked_at": null
+}
