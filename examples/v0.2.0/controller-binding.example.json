@@ -1,0 +1,23 @@
+{
+  "profile_name": "Default Xbox Elite",
+  "layout": "xbox",
+  "deadzone_left": 0.12,
+  "deadzone_right": 0.1,
+  "sensitivity_x": 1.4,
+  "sensitivity_y": 1.15,
+  "aim_curve": "exponential",
+  "vibration_enabled": true,
+  "invert_y": false,
+  "trigger_threshold": 0.15,
+  "bindings": {
+    "jump": "ButtonSouth",
+    "attack": "RightTrigger",
+    "use_item": "LeftTrigger",
+    "sprint": "LeftStickPress",
+    "sneak": "ButtonEast",
+    "hotbar_next": "RightShoulder",
+    "hotbar_prev": "LeftShoulder",
+    "radial_menu": "DpadUp"
+  },
+  "updated_at": "2026-12-15T22:15:00Z"
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.fpixel.net/v0.2.0/controller-binding.schema.json",
+  "title": "ControllerBinding",
+  "description": "Controller input profile with stick deadzones, aim curve, haptics, and action-to-button mappings for FPixel v3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_name",
+    "layout",
+    "deadzone_left",
+    "deadzone_right",
+    "sensitivity_x",
+    "sensitivity_y",
+    "aim_curve",
+    "vibration_enabled",
+    "bindings"
+  ],
+  "properties": {
+    "profile_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "layout": {
+      "type": "string",
+      "enum": ["xbox", "playstation", "nintendo", "generic"]
+    },
+    "deadzone_left": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "deadzone_right": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "sensitivity_x": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0
+    },
+    "sensitivity_y": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0
+    },
+    "aim_curve": {
+      "type": "string",
+      "enum": ["linear", "exponential", "dynamic"]
+    },
+    "vibration_enabled": {
+      "type": "boolean"
+    },
+    "invert_y": {
+      "type": "boolean",
+      "default": false
+    },
+    "trigger_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "bindings": {
+      "type": "object",
+      "description": "Map of logical game actions (e.g. jump, attack, use_item, sprint, sneak, hotbar_next, hotbar_prev, radial_menu) to controller buttons/axes.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "updated_at": {
+      "$ref": "./common.schema.json#/$defs/IsoDateTime"
+    }
+  }
+}

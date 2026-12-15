@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.fpixel.net/v0.2.0/cross-play-party.schema.json",
+  "title": "CrossPlayParty",
+  "description": "Cross-platform party state coordinating v3 PC, Java, and Bedrock players across Cloud Worlds and minigames.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "party_id",
+    "leader_fpixel_uuid",
+    "members",
+    "active_world_id"
+  ],
+  "properties": {
+    "party_id": {
+      "$ref": "./common.schema.json#/$defs/UUID"
+    },
+    "leader_fpixel_uuid": {
+      "$ref": "./common.schema.json#/$defs/UUID"
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/CrossPlayPartyMember"
+      }
+    },
+    "active_world_id": {
+      "oneOf": [
+        { "$ref": "./common.schema.json#/$defs/UUID" },
+        { "type": "null" }
+      ],
+      "description": "Target CloudWorld UUID the party is currently joined to, or null when in hub/matchmaking."
+    },
+    "max_size": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 32,
+      "default": 8
+    },
+    "created_at": {
+      "$ref": "./common.schema.json#/$defs/IsoDateTime"
+    },
+    "updated_at": {
+      "$ref": "./common.schema.json#/$defs/IsoDateTime"
+    }
+  },
+  "$defs": {
+    "CrossPlayPartyMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fpixel_uuid", "platform", "input_mode"],
+      "properties": {
+        "fpixel_uuid": {
+          "$ref": "./common.schema.json#/$defs/UUID"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["v3_pc", "java", "bedrock"],
+          "description": "Client platform connected to the party."
+        },
+        "input_mode": {
+          "type": "string",
+          "enum": ["keyboard_mouse", "controller", "touch"],
+          "description": "Active input method for matchmaking and UI scaling."
+        },
+        "joined_at": {
+          "$ref": "./common.schema.json#/$defs/IsoDateTime"
+        }
+      }
+    }
+  }
+}

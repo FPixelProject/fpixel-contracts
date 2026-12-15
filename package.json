@@ -1,0 +1,21 @@
+{
+  "name": "@fpixel/contracts",
+  "version": "0.2.0",
+  "description": "Single Source of Truth JSON Schemas, TypeScript interfaces, and LuaLS definitions for FPixel v3",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.0"
+  }
+}

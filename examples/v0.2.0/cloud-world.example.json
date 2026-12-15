@@ -1,0 +1,25 @@
+{
+  "world_id": "01942000-1111-7abc-8def-0123456789ab",
+  "owner_fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+  "name": "JayV Survival Base",
+  "description": "Privé survival cloud world met automatisch slapen na 5 min.",
+  "template_id": "survival_base",
+  "state": "active",
+  "max_players": 12,
+  "idle_sleep_seconds": 300,
+  "members": [
+    {
+      "fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+      "role": "owner",
+      "added_at": "2026-12-15T22:00:00Z"
+    },
+    {
+      "fpixel_uuid": "01941234-9999-7abc-8def-0123456789cd",
+      "role": "builder",
+      "added_at": "2026-12-15T22:05:00Z"
+    }
+  ],
+  "storage_size_bytes": 134217728,
+  "last_active_at": "2026-12-15T22:30:00Z",
+  "created_at": "2026-12-15T22:00:00Z"
+}

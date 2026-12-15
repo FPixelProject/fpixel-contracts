@@ -4,15 +4,28 @@ Single Source of Truth for all **FPixel v3** interface and data contracts across
 
 FPixel v3 is built cleanly from the ground up without Mojang/Paper runtime coupling or FPixel v2 hacks. Legacy v2 identities are isolated strictly inside `LinkedClient` for one-way account migration.
 
-## Contracts (`v0.1.0`)
+## Contracts (`v0.2.0`)
 
-| Contract | JSON Schema | TypeScript | Lua (LuaCATS) | Purpose |
+| Contract | JSON Schema (`schemas/v0.2.0/`) | TypeScript (`src/`) | Lua (LuaLS) | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| `FPixelAccount` | `schemas/v0.1.0/fpixel-account.schema.json` | `types/ts/fpixel-account.ts` | `types/lua/fpixel_account.lua` | Canonical FPixel v3 account (`fpixel_uuid`, `username`, `email`, `created_at`). |
-| `LinkedClient` | `schemas/v0.1.0/linked-client.schema.json` | `types/ts/linked-client.ts` | `types/lua/linked_client.lua` | Isolated Java/Bedrock legacy-migration link (`fpixel_v2` / `manual_link`). |
-| `UserPreferences` | `schemas/v0.1.0/user-preferences.schema.json` | `types/ts/user-preferences.ts` | `types/lua/user_preferences.lua` | Strict split between `account_wide` (keybinds, mouse, controller) and `device_specific` (resolution, GPU, FPS limit), versioned via `schema_version` and `updated_at`. |
-| `SessionToken` | `schemas/v0.1.0/session-token.schema.json` | `types/ts/session-token.ts` | `types/lua/session_token.lua` | Authenticated PC client session token (`Bearer`, `scopes`, `device_id`, `os`). |
-| `YggdrasilProfile` | `schemas/v0.1.0/yggdrasil-profile.schema.json` | `types/ts/yggdrasil-profile.ts` | `types/lua/yggdrasil_profile.lua` | FPixel-issued Yggdrasil-compatible profile & textures boundary using hyphen-stripped `fpixel_uuid`. |
+| `FPixelAccount` | `fpixel-account.schema.json` | `src/account.ts` | `lua/fpixel_contracts.lua` | Canonical FPixel v3 account (`fpixel_uuid`, `username`, `email`, `created_at`). |
+| `LinkedClient` | `linked-client.schema.json` | `src/account.ts` | `lua/fpixel_contracts.lua` | Isolated Java/Bedrock legacy-migration link (`fpixel_v2` / `manual_link`). |
+| `UserPreferences` | `user-preferences.schema.json` | `src/account.ts` | `lua/fpixel_contracts.lua` | Strict split between `account_wide` and `device_specific`, versioned via `schema_version` and `updated_at`. |
+| `SessionToken` | `session-token.schema.json` | `src/account.ts` | `lua/fpixel_contracts.lua` | Authenticated PC client session token (`Bearer`, `scopes`, `device_id`, `os`). |
+| `YggdrasilProfile` | `yggdrasil-profile.schema.json` | `src/account.ts` | `lua/fpixel_contracts.lua` | FPixel-issued Yggdrasil-compatible profile & textures boundary. |
+| `CloudWorld` | `cloud-world.schema.json` | `src/cloud-world.ts` | `lua/fpixel_contracts.lua` | On-demand sleep-capable personal/shared v3 server world (`sleeping` / `starting` / `active` / `saving`, roles, idle sleep). |
+| `CrossPlayParty` | `cross-play-party.schema.json` | `src/cross-play-party.ts` | `lua/fpixel_contracts.lua` | Cross-play party coordinating `v3_pc`, `java`, and `bedrock` members with `input_mode` and `active_world_id`. |
+| `ControllerBinding` | `controller-binding.schema.json` | `src/controller-binding.ts` | `lua/fpixel_contracts.lua` | Controller profile (`xbox` / `playstation` / `nintendo` / `generic`, deadzones, `aim_curve`, action bindings). |
+
+*(The `v0.1.0` schemas remain preserved under `schemas/v0.1.0/` and `types/` for existing consumers.)*
+
+## Build & Test
+
+```bash
+npm install
+npm run build
+npm test
+```
 
 ## Semantic Versioning (SemVer) Policy
 

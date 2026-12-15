@@ -1,0 +1,22 @@
+{
+  "party_id": "01942000-2222-7abc-8def-0123456789ab",
+  "leader_fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+  "members": [
+    {
+      "fpixel_uuid": "01941234-5678-7abc-8def-0123456789ab",
+      "platform": "v3_pc",
+      "input_mode": "keyboard_mouse",
+      "joined_at": "2026-12-15T22:10:00Z"
+    },
+    {
+      "fpixel_uuid": "01941234-9999-7abc-8def-0123456789cd",
+      "platform": "bedrock",
+      "input_mode": "controller",
+      "joined_at": "2026-12-15T22:11:00Z"
+    }
+  ],
+  "active_world_id": "01942000-1111-7abc-8def-0123456789ab",
+  "max_size": 8,
+  "created_at": "2026-12-15T22:10:00Z",
+  "updated_at": "2026-12-15T22:11:00Z"
+}

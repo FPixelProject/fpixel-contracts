@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.fpixel.net/v0.2.0/cloud-world.schema.json",
+  "title": "CloudWorld",
+  "description": "On-demand, sleep-capable personal or shared v3 server world managed by the FPixel v3 orchestrator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "world_id",
+    "owner_fpixel_uuid",
+    "name",
+    "template_id",
+    "state",
+    "max_players",
+    "idle_sleep_seconds",
+    "members",
+    "storage_size_bytes",
+    "last_active_at"
+  ],
+  "properties": {
+    "world_id": {
+      "$ref": "./common.schema.json#/$defs/UUID"
+    },
+    "owner_fpixel_uuid": {
+      "$ref": "./common.schema.json#/$defs/UUID"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Human-readable Cloud World name."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "template_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "description": "World seed/template identifier (e.g. survival_base, void_arena, creative_plot)."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["sleeping", "starting", "active", "saving"],
+      "description": "Lifecycle state of the Cloud World container/process."
+    },
+    "max_players": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "idle_sleep_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 86400,
+      "default": 300,
+      "description": "Seconds of zero connected players before the world automatically saves and transitions to sleeping."
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/CloudWorldMember"
+      }
+    },
+    "storage_size_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Current persisted snapshot size in bytes."
+    },
+    "last_active_at": {
+      "$ref": "./common.schema.json#/$defs/IsoDateTime"
+    },
+    "created_at": {
+      "$ref": "./common.schema.json#/$defs/IsoDateTime"
+    }
+  },
+  "$defs": {
+    "CloudWorldMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fpixel_uuid", "role"],
+      "properties": {
+        "fpixel_uuid": {
+          "$ref": "./common.schema.json#/$defs/UUID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "builder", "visitor"]
+        },
+        "added_at": {
+          "$ref": "./common.schema.json#/$defs/IsoDateTime"
+        }
+      }
+    }
+  }
+}
